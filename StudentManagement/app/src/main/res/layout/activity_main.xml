@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Conteneur principal permettant le défilement vertical -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3F4F6"
+    tools:context=".MainActivity">
+
+    <!-- Layout vertical contenant toutes les sections de la page -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!--  EN-TETE -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_header"
+            android:padding="20dp">
+
+            <!-- Bloc de textes de bienvenue aligné à gauche -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="80dp"
+                android:orientation="vertical">
+
+                <!-- Nom de l'application -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SMART CAMPUS"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <!-- Message de bienvenue avec le nom de l'étudiant -->
+                <TextView
+                    android:id="@+id/tvHeaderNom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Bonjour, Mohamed 👋"
+                    android:textColor="@color/white"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <!-- Texte secondaire -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Bienvenue dans votre espace étudiant"
+                    android:textColor="#E0E7FF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Photo de profil positionnée en haut à droite -->
+            <ImageView
+                android:id="@+id/imgHeaderProfile"
+                android:layout_width="65dp"
+                android:layout_height="65dp"
+                android:layout_gravity="end|top"
+                android:contentDescription="Photo de profil"
+                android:scaleType="centerCrop"
+                android:src="@mipmap/user_photo_round" />
+        </FrameLayout>
+
+        <!-- CARTE DU PROFIL ÉTUDIANT -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_card"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="18dp"
+            >
+
+            <!-- Titre de la carte -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:text="Mon profil"
+                android:textColor="#111827"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Photo à gauche et infos à droite -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+
+                <!-- Photo de l'étudiant -->
+                <ImageView
+                    android:id="@+id/imgProfile"
+                    android:layout_width="75dp"
+                    android:layout_height="75dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="Photo de profil étudiant"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/profile_round" />
+
+                <!-- Informations textuelles placées à droite de la photo -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginLeft="16dp"
+                    android:layout_toEndOf="@id/imgProfile"
+                    android:layout_toRightOf="@id/imgProfile"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvNom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fellah Mohamed"
+                        android:textColor="#111827"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFormation"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="5ème année Ingénieur - Software Engineering"
+                        android:textColor="#4B5563"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvMatricule"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Matricule : 2026-1045"
+                        android:textColor="#6B7280"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="fellah.mohamed@campus.dz"
+                        android:textColor="#6B7280"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Bouton Modifier mon profil -->
+            <Button
+                android:id="@+id/btnModifierProfil"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:backgroundTint="#4F46E5"
+                android:text="Modifier mon profil"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="24dp" />
+
+        </LinearLayout>
+
+        <!-- Mes Activités  -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:text="Mon activité"
+            android:textColor="#111827"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- SECTION MON ACTIVITÉ -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:columnCount="3">
+
+            <!-- Carte 1 : Cours -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_card"
+                android:elevation="2dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="18dp">
+
+                <TextView
+                    android:id="@+id/tvCoursCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="06"
+                    android:textColor="#4F46E5"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Cours"
+                    android:textColor="#6B7280"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Carte 2 : Moyenne -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginHorizontal="4dp"
+                android:background="@drawable/bg_card"
+                android:elevation="2dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="18dp">
+
+                <TextView
+                    android:id="@+id/tvMoyenne"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="15.5"
+                    android:textColor="#16A34A"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Moyenne"
+                    android:textColor="#6B7280"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Carte 3 : Absences -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_card"
+                android:elevation="2dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="18dp">
+
+                <TextView
+                    android:id="@+id/tvAbsences"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="02"
+                    android:textColor="#EA580C"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Absences"
+                    android:textColor="#6B7280"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </GridLayout>
+
+        <!--  MES COURS -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Mes cours"
+            android:textColor="#111827"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!--  SECTION MES COURS -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:columnCount="2">
+
+            <!-- Bouton 1 : Robotique -->
+            <Button
+                android:id="@+id/btnRobotique"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#E0E7FF"
+                android:text="🤖\nRobotique"
+                android:textAllCaps="false"
+                android:textColor="#3730A3"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="32dp" />
+
+            <!-- Bouton 2 : Intelligence Artificielle -->
+            <Button
+                android:id="@+id/btnIA"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="6dp"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#DCFCE7"
+                android:text="🧠\nIntelligence Artificielle"
+                android:textAllCaps="false"
+                android:textColor="#166534"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="32dp" />
+
+            <!-- Bouton 3 : Réseaux -->
+            <Button
+                android:id="@+id/btnReseaux"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#FCE7F3"
+                android:text="🌐\nRéseaux"
+                android:textAllCaps="false"
+                android:textColor="#9D174D"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="32dp" />
+
+            <!-- Bouton 4 : Cloud Computing -->
+            <Button
+                android:id="@+id/btnCloud"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="6dp"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#FEF3C7"
+                android:text="☁️\nCloud Computing"
+                android:textAllCaps="false"
+                android:textColor="#92400E"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="32dp" />
+
+            <!-- Bouton 5 : Cours au choix (étendue sur 2 colonnes avec columnSpan) -->
+            <Button
+                android:id="@+id/btnMobile"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_columnSpan="1"
+                android:layout_columnWeight="1"
+                android:layout_gravity="fill_horizontal"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#E0F2FE"
+                android:text="📱\nDéveloppement Mobile"
+                android:textAllCaps="false"
+                android:textColor="#075985"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="32dp" />
+
+            <!-- Bouton 6 : Cours au choix (étendue sur 2 colonnes avec columnSpan) -->
+            <Button
+                android:id="@+id/btnSecurite"
+                android:layout_width="0dp"
+                android:layout_height="85dp"
+                android:layout_columnSpan="1"
+                android:layout_columnWeight="1"
+                android:layout_gravity="fill_horizontal"
+                android:backgroundTint="#F3E8FF"
+                android:text="🔐\nCybersécurité"
+                android:textAllCaps="false"
+                android:textColor="#6B21A8"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="32dp" />
+        </GridLayout>
+
+        <!-- CONSULTER MES NOTES -->
+        <Button
+            android:id="@+id/btnConsulterNotes"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#4F46E5"
+            android:text="Consulter mes notes →"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="28dp" />
+
+    </LinearLayout>
+</ScrollView>
